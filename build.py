@@ -575,6 +575,9 @@ def main():
     for vf in os.listdir('.'):
         if vf.startswith('google') and vf.endswith('.html') and os.path.isfile(vf):
             shutil.copy2(vf, os.path.join(DIST_DIR, vf))
+    for vf in os.listdir('.'):
+        if ((vf.startswith('google') and vf.endswith('.html')) or vf == 'BingSiteAuth.xml') and os.path.isfile(vf):
+            shutil.copy2(vf, os.path.join(DIST_DIR, vf))
     if os.path.isdir(IMAGES_DIR):
         shutil.copytree(IMAGES_DIR, os.path.join(DIST_DIR, IMAGES_DIR), dirs_exist_ok=True)
 
