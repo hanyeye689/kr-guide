@@ -340,11 +340,9 @@ def main():
     os.makedirs(ARTICLES_DIR, exist_ok=True)
     os.makedirs(DIST_DIR, exist_ok=True)
 
-    for root, dirs, files in os.walk(DIST_DIR, topdown=False):
-        for name in files:
-            os.remove(os.path.join(root, name))
-        for name in dirs:
-            os.rmdir(os.path.join(root, name))
+    if os.path.exists(DIST_DIR):
+        shutil.rmtree(DIST_DIR, ignore_errors=True)
+    os.makedirs(DIST_DIR, exist_ok=True)
 
     if os.path.isdir(IMAGES_DIR):
         shutil.copytree(IMAGES_DIR, os.path.join(DIST_DIR, IMAGES_DIR), dirs_exist_ok=True)
