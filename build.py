@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 
 # ================= 사이트 및 외부 링크 설정 =================
 import os
-DEFAULT_SITE_URL = "https://hanyeye689.github.io/kr-guide"
+DEFAULT_SITE_URL = "https://kr-guide.pages.dev"
 
 def _resolve_site_url() -> str:
     env_url = os.environ.get("SITE_URL", "").strip()
@@ -17,6 +17,9 @@ def _resolve_site_url() -> str:
         return env_url.rstrip("/")
     cf_url = os.environ.get("CF_PAGES_URL", "").strip()
     if cf_url:
+        m = re.match(r"^https://[0-9a-f]{8}\.([^/]+\.pages\.dev)$", cf_url.rstrip("/"))
+        if m:
+            return f"https://{m.group(1)}"
         return cf_url.rstrip("/")
     v_prod = os.environ.get("VERCEL_PROJECT_PRODUCTION_URL", "").strip()
     if v_prod:
