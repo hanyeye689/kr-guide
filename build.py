@@ -1,4 +1,4 @@
-﻿import os
+import os
 import re
 import math
 import html
@@ -8,7 +8,25 @@ import hashlib
 from datetime import datetime, timezone
 
 # ================= 사이트 및 외부 링크 설정 =================
-SITE_URL = "https://hanyeye689.github.io/kr-guide"
+import os
+DEFAULT_SITE_URL = "https://hanyeye689.github.io/kr-guide"
+
+def _resolve_site_url() -> str:
+    env_url = os.environ.get("SITE_URL", "").strip()
+    if env_url:
+        return env_url.rstrip("/")
+    cf_url = os.environ.get("CF_PAGES_URL", "").strip()
+    if cf_url:
+        return cf_url.rstrip("/")
+    v_prod = os.environ.get("VERCEL_PROJECT_PRODUCTION_URL", "").strip()
+    if v_prod:
+        return f"https://{v_prod.rstrip('/')}"
+    v_url = os.environ.get("VERCEL_URL", "").strip()
+    if v_url:
+        return f"https://{v_url.rstrip('/')}"
+    return DEFAULT_SITE_URL.rstrip("/")
+
+SITE_URL = _resolve_site_url()
 SITE_NAME = "실전 바카라 데이터 & 전략 아카이브"
 SITE_TAGLINE = "확률·배당률 분석 및 실전 베팅 전략 리포트"
 SITE_DESC = "확률과 배당률 분석, 자금 관리 및 실전 베팅 전략을 다루는 객관적 데이터 기반 정보 가이드."
