@@ -1,4 +1,4 @@
-import os
+﻿import os
 import re
 import math
 import html
@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 
 # ================= 사이트 및 외부 링크 설정 =================
 import os
-DEFAULT_SITE_URL = "https://kr-guide.pages.dev"
+DEFAULT_SITE_URL = "https://hanyeye689.github.io/kr-guide"
 
 def _resolve_site_url() -> str:
     env_url = os.environ.get("SITE_URL", "").strip()
