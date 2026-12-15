@@ -8,7 +8,6 @@ import hashlib
 from datetime import datetime, timezone
 
 # ================= 사이트 및 외부 링크 설정 =================
-import os
 DEFAULT_SITE_URL = "https://hanyeye689.github.io/kr-guide"
 
 def _resolve_site_url() -> str:
@@ -68,17 +67,30 @@ PER_PAGE = 9
 
 def slugify(filename):
     base = os.path.splitext(filename)[0]
-    clean = re.sub(r'[^a-zA-Z0-9\-_]+', '-', base).strip('-').lower()
-    if not clean:
+    clean = re.sub(r'[^a-zA-Z0-9\-]+', '-', base).strip('-').lower()
+    if len(clean) < 2:
         clean = "post-" + hashlib.md5(base.encode("utf-8")).hexdigest()[:8]
     return clean + ".html"
 
 def get_available_images():
     found = []
-    for i in range(1, TOTAL_IMAGES + 1):
-        rel = f"images/{i}.webp"
-        if os.path.exists(rel):
-            found.append(rel)
+    seen = set()
+    if os.path.isdir(IMAGES_DIR):
+        for root, _, files in os.walk(IMAGES_DIR):
+            for fn in sorted(files):
+                if fn.lower().endswith((".webp", ".jpg", ".jpeg", ".png")):
+                    rel = os.path.join(root, fn).replace("\\", "/")
+                    if rel.startswith("./"):
+                        rel = rel[2:]
+                    if rel not in seen:
+                        seen.add(rel)
+                        found.append(rel)
+    if not found:
+        for i in range(1, TOTAL_IMAGES + 1):
+            rel = f"images/{i}.webp"
+            if os.path.exists(rel) and rel not in seen:
+                seen.add(rel)
+                found.append(rel)
     return found if found else [f"images/{i}.webp" for i in range(1, TOTAL_IMAGES + 1)]
 
 def detect_category(title, body_text):
@@ -104,6 +116,17 @@ def split_sentences_to_paragraphs(text, sentences_per_para=3):
     for i in range(0, len(parts), sentences_per_para):
         out.append(" ".join(parts[i:i + sentences_per_para]))
     return out
+
+def _split_glued_title_and_body(raw_line):
+    line = raw_line.lstrip("#").strip()
+    m_glue = re.search(r'(가이드|업데이트|총정리|체크리스트|노하우|기준|분석|비교|정리)([가-힣A-Z0-9][^.?!다\n]{12,})', line)
+    if m_glue:
+        cut_pos = m_glue.start(2)
+        title_part = line[:cut_pos].strip(" -|·:")
+        rest_part = line[cut_pos:].strip()
+        if len(title_part) >= 8 and len(rest_part) >= 12:
+            return title_part, rest_part
+    return line, ""
 
 def normalize_raw_content(raw_text, fallback_filename):
     raw_text = re.sub(r'</?(?:html|body|article|div|span|strong|b|em|i|ul|ol|li)[^>]*>', ' ', raw_text, flags=re.IGNORECASE)
@@ -156,8 +179,10 @@ def normalize_raw_content(raw_text, fallback_filename):
                     structured.extend(split_sentences_to_paragraphs(sub, 3))
         return title, structured
 
-    title = lines[0].lstrip("#").strip()
+    title, extra_para = _split_glued_title_and_body(lines[0])
     structured = []
+    if extra_para:
+        structured.extend(split_sentences_to_paragraphs(extra_para, 3))
     for line in lines[1:]:
         if line.startswith("## "):
             structured.append(line)
@@ -203,15 +228,25 @@ def assign_covers(articles, pool):
     covers = {}
     if not pool:
         return covers
-    used_prev = None
+    shuffled = list(pool)
+    random.Random("kr-guide-cover-order-v2").shuffle(shuffled)
+    recent = []
+    window = min(6, max(1, len(shuffled) - 1))
     for idx, art in enumerate(articles):
         seed = int(hashlib.md5(art["slug"].encode("utf-8")).hexdigest()[:8], 16)
-        pick_idx = (idx * 41 + (seed % len(pool))) % len(pool)
-        chosen = pool[pick_idx]
-        if chosen == used_prev and len(pool) > 1:
-            chosen = pool[(pick_idx + 1) % len(pool)]
+        start_pos = (idx + seed) % len(shuffled)
+        chosen = None
+        for offset in range(len(shuffled)):
+            cand = shuffled[(start_pos + offset) % len(shuffled)]
+            if cand not in recent:
+                chosen = cand
+                break
+        if chosen is None:
+            chosen = shuffled[start_pos]
         covers[art["slug"]] = chosen
-        used_prev = chosen
+        recent.append(chosen)
+        if len(recent) > window:
+            recent.pop(0)
     return covers
 
 def render_nav_html(active_slug="index.html"):
@@ -418,7 +453,7 @@ def render_article_html(art, all_articles, covers):
         m_img = re.match(r'^\[IMG:(.+)\]$', p.strip(), re.IGNORECASE)
         if m_img:
             raw_name = m_img.group(1).strip()
-            if not raw_name.lower().endswith(".webp"):
+            if not re.search(r'\.(webp|jpg|jpeg|png)$', raw_name, re.IGNORECASE):
                 raw_name += ".webp"
             img_rel = raw_name if raw_name.startswith("images/") else f"images/{raw_name}"
             body_blocks.append(f'<figure class="post-figure"><img src="./{html.escape(img_rel)}" alt="{html.escape(alt_text)}" loading="lazy" decoding="async"></figure>')
@@ -594,19 +629,17 @@ def main():
     os.makedirs(DIST_DIR, exist_ok=True)
 
     for vf in os.listdir('.'):
-        if vf.startswith('google') and vf.endswith('.html') and os.path.isfile(vf):
-            shutil.copy2(vf, os.path.join(DIST_DIR, vf))
-    for vf in os.listdir('.'):
-        if ((vf.startswith('google') and vf.endswith('.html')) or vf == 'BingSiteAuth.xml') and os.path.isfile(vf):
-            shutil.copy2(vf, os.path.join(DIST_DIR, vf))
-    for vf in os.listdir('.'):
         if ((vf.startswith('google') and vf.endswith('.html')) or vf in ('BingSiteAuth.xml', 'c0f681a1eec24e1d85dafdbb7932a584.txt')) and os.path.isfile(vf):
             shutil.copy2(vf, os.path.join(DIST_DIR, vf))
     if os.path.isdir(IMAGES_DIR):
         shutil.copytree(IMAGES_DIR, os.path.join(DIST_DIR, IMAGES_DIR), dirs_exist_ok=True)
 
     pool = get_available_images()
-    txt_files = sorted([f for f in os.listdir(ARTICLES_DIR) if f.endswith(".txt") or f.endswith(".md")], key=lambda f: os.path.getmtime(os.path.join(ARTICLES_DIR, f)), reverse=True)
+    txt_files = sorted(
+        [f for f in os.listdir(ARTICLES_DIR) if f.endswith(".txt") or f.endswith(".md")],
+        key=lambda f: (os.path.getmtime(os.path.join(ARTICLES_DIR, f)), f),
+        reverse=True
+    )
     articles = [p for p in (parse_article(os.path.join(ARTICLES_DIR, f)) for f in txt_files) if p]
     covers = assign_covers(articles, pool)
 
@@ -650,7 +683,7 @@ def main():
     with open(os.path.join(DIST_DIR, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
 
-    print(f"[OK] {len(articles)}개 문서 ({total_index_pages}페이지), 분류 페이지 및 Sitemap 생성 완료 -> {DIST_DIR}/")
+    print(f"[OK] {len(articles)}개 문서 ({total_index_pages}페이지), 이미지 {len(pool)}장 반영 및 Sitemap 생성 완료 -> {DIST_DIR}/")
 
 if __name__ == "__main__":
     main()

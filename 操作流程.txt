@@ -1,0 +1,11 @@
+正确的更新顺序
+放入文章 .txt
+把新文章 .txt 放进 articles 文件夹（注意看你目录里还有 wenzhang 文件夹，确认一下 build.py 实际读取的是 articles 还是 wenzhang）。
+
+重新生成静态站点并部署上线
+先运行 build.py（把新文章生成 HTML、更新 sitemap.xml 等到 dist/），再双击运行 deploy-now（deploy-now.bat，把更新推送到 GitHub / Cloudflare Pages）。
+
+Verification: 等部署完成后，访问网站或 sitemap.xml 确认新文章页面已经上线、状态正常。
+
+最后再双击运行 push-bing
+等新页面在公网上已经可以访问（200）之后，再双击 push-bing（push-bing.bat）调用 push_bing.py 把新链接推送给 Bing，否则页面还没上线就推，Bing 抓取时会扑空。
