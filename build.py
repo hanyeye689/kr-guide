@@ -1,4 +1,4 @@
-﻿import os
+import os
 import re
 import math
 import html
@@ -606,7 +606,7 @@ def main():
         shutil.copytree(IMAGES_DIR, os.path.join(DIST_DIR, IMAGES_DIR), dirs_exist_ok=True)
 
     pool = get_available_images()
-    txt_files = sorted([f for f in os.listdir(ARTICLES_DIR) if f.endswith(".txt") or f.endswith(".md")], reverse=True)
+    txt_files = sorted([f for f in os.listdir(ARTICLES_DIR) if f.endswith(".txt") or f.endswith(".md")], key=lambda f: os.path.getmtime(os.path.join(ARTICLES_DIR, f)), reverse=True)
     articles = [p for p in (parse_article(os.path.join(ARTICLES_DIR, f)) for f in txt_files) if p]
     covers = assign_covers(articles, pool)
 

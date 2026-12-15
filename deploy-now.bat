@@ -1,6 +1,6 @@
 @echo off
 cd /d "%~dp0"
-python build.py
+"C:\Users\Administrator\AppData\Local\Python\bin\python.exe" -X utf8 build.py
 git add .
 git commit -m "Update articles and sitemap"
 git push origin main
