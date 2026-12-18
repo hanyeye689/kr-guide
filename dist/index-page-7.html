@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>실전 바카라 데이터 &amp; 전략 아카이브 - 7페이지</title><meta name="description" content="확률과 배당률 분석, 자금 관리 및 실전 베팅 전략을 다루는 객관적 데이터 기반 정보 가이드."><link rel="canonical" href="https://hanyeye689.github.io/kr-guide/index-page-7.html"><meta name="robots" content="index, follow"><style>
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; line-height: 1.72; color: #1e293b; background: #f1f5f9; margin: 0; padding: 0; }
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .site-header { background: #0f172a; color: #ffffff; border-bottom: 3px solid #2563eb; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 10px rgba(15,23,42,0.18); }
+    .header-inner { max-width: 1120px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: #ffffff; }
+    .brand:hover { text-decoration: none; }
+    .brand-badge { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 10px; background: linear-gradient(135deg, #2563eb, #0284c7); font-weight: 800; font-size: 16px; color: #fff; flex-shrink: 0; }
+    .brand-text strong { display: block; font-size: 17px; line-height: 1.25; color: #ffffff; }
+    .brand-text small { display: block; font-size: 12px; color: #94a3b8; }
+    .main-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .main-nav a { color: #cbd5e1; font-size: 14px; padding: 7px 12px; border-radius: 6px; font-weight: 500; }
+    .main-nav a:hover, .main-nav a.active { background: #1e293b; color: #ffffff; text-decoration: none; }
+    .main-nav a.nav-cta { background: #2563eb; color: #ffffff; font-weight: 600; }
+    .main-nav a.nav-cta:hover { background: #1d4ed8; }
+    .wrap { max-width: 1120px; margin: 24px auto; padding: 0 20px; }
+
+    /* Hero Slider */
+    .hero-box { background: #ffffff; border-radius: 14px; padding: 22px; box-shadow: 0 2px 10px rgba(15,23,42,0.06); margin-bottom: 24px; }
+    .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0; }
+    .hero-top h1 { margin: 0; font-size: 21px; color: #0f172a; }
+    .hero-badge { font-size: 12px; background: #eff6ff; color: #1d4ed8; padding: 4px 12px; border-radius: 999px; font-weight: 700; }
+    .slider-wrap { position: relative; border-radius: 12px; overflow: hidden; background: #0f172a; height: 360px; }
+    .slide { display: none; position: relative; width: 100%; height: 100%; }
+    .slide.active { display: block; }
+    .slide img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; opacity: 0.85; }
+    .slide-caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 24px 26px; background: linear-gradient(to top, rgba(15,23,42,0.96) 0%, rgba(15,23,42,0.75) 65%, transparent 100%); color: #ffffff; }
+    .slide-cat { display: inline-block; font-size: 12px; background: #2563eb; color: #fff; padding: 3px 10px; border-radius: 4px; margin-bottom: 8px; font-weight: 600; }
+    .slide-caption h2 { margin: 0 0 8px; font-size: 21px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .slide-caption h2 a { color: #ffffff; }
+    .slide-caption p { margin: 0; font-size: 14px; color: #cbd5e1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .slider-controls { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 10px; }
+    .dots { display: flex; gap: 8px; }
+    .dot-btn { border: none; background: #e2e8f0; color: #334155; padding: 6px 13px; border-radius: 6px; font-size: 12px; cursor: pointer; font-weight: 600; }
+    .dot-btn.active { background: #2563eb; color: #ffffff; }
+    .ref-banner { margin-top: 16px; background: #eff6ff; border-left: 4px solid #2563eb; padding: 12px 16px; border-radius: 6px; font-size: 14px; color: #1e3a8a; }
+
+    /* Category Quick Boxes */
+    .cat-overview { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 28px; }
+    .cat-box { background: #ffffff; border-radius: 10px; padding: 16px 18px; border: 1px solid #e2e8f0; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.15s, box-shadow 0.15s; }
+    .cat-box:hover { border-color: #2563eb; box-shadow: 0 4px 12px rgba(37,99,235,0.08); text-decoration: none; }
+    .cat-box-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .cat-box-head strong { font-size: 16px; color: #0f172a; }
+    .cat-count { font-size: 12px; background: #f1f5f9; color: #2563eb; padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+    .cat-box p { margin: 0; font-size: 13px; color: #64748b; line-height: 1.5; }
+
+    /* Section Header */
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin: 28px 0 14px; }
+    .section-title { font-size: 19px; color: #0f172a; margin: 0; padding-left: 11px; border-left: 4px solid #2563eb; }
+    .more-link { font-size: 13px; font-weight: 600; color: #2563eb; }
+
+    /* Uniform Card Grid */
+    .grid-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .post-card { background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 5px rgba(15,23,42,0.06); border: 1px solid #e2e8f0; display: flex; flex-direction: column; height: 100%; }
+    .thumb-link { display: block; width: 100%; aspect-ratio: 16 / 10; background: #cbd5e1; overflow: hidden; position: relative; }
+    .thumb-link img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transition: transform 0.25s ease; }
+    .post-card:hover .thumb-link img { transform: scale(1.03); }
+    .card-body { padding: 16px 18px 18px; flex: 1; display: flex; flex-direction: column; }
+    .card-meta { font-size: 12px; color: #64748b; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .cat-tag { color: #2563eb; background: #eff6ff; padding: 2px 8px; border-radius: 4px; font-weight: 600; }
+    .card-body h3 { margin: 0 0 8px; font-size: 16px; line-height: 1.42; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 45px; }
+    .card-body h3 a { color: #0f172a; }
+    .card-body h3 a:hover { color: #2563eb; }
+    .card-body p { margin: 0 0 12px; font-size: 13.5px; color: #475569; line-height: 1.58; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; flex: 1; }
+    .card-foot { padding-top: 10px; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #94a3b8; }
+    .read-more { color: #2563eb; font-weight: 600; }
+
+    /* Pagination */
+    .pagination { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin: 32px 0 12px; }
+    .page-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 38px; height: 38px; padding: 0 12px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-weight: 600; color: #334155; }
+    .page-btn:hover { border-color: #2563eb; color: #2563eb; text-decoration: none; }
+    .page-btn.active { background: #2563eb; border-color: #2563eb; color: #ffffff; }
+    .page-btn.disabled { opacity: 0.45; pointer-events: none; }
+
+    /* FAQ Accordion */
+    .faq-section { background: #ffffff; border-radius: 12px; padding: 24px; margin-top: 32px; border: 1px solid #e2e8f0; }
+    .faq-item { border-bottom: 1px solid #e2e8f0; padding: 14px 0; }
+    .faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .faq-q { width: 100%; text-align: left; background: none; border: none; padding: 0; font-size: 15.5px; font-weight: 700; color: #0f172a; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .faq-q span.toggle-label { font-size: 12px; color: #2563eb; background: #eff6ff; padding: 3px 9px; border-radius: 999px; flex-shrink: 0; }
+    .faq-a { display: none; margin: 10px 0 0; font-size: 14.5px; color: #475569; line-height: 1.68; padding-right: 12px; }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Article Detail Page */
+    .article-wrap { max-width: 860px; margin: 24px auto; padding: 0 20px; }
+    .article-box { background: #ffffff; padding: 34px 38px; border-radius: 14px; box-shadow: 0 2px 10px rgba(15,23,42,0.06); }
+    .breadcrumb { font-size: 13px; color: #64748b; margin-bottom: 14px; }
+    .article-box h1 { font-size: 26px; line-height: 1.38; color: #0f172a; margin: 0 0 12px; font-weight: 800; }
+    .article-meta { font-size: 13px; color: #64748b; margin-bottom: 22px; padding-bottom: 14px; border-bottom: 1px solid #e2e8f0; display: flex; flex-wrap: wrap; gap: 12px; }
+    .cover-banner { margin: 0 0 26px; border-radius: 10px; overflow: hidden; aspect-ratio: 16 / 9; background: #e2e8f0; }
+    .cover-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .article-box h2 { font-size: 20px; color: #0f172a; margin: 30px 0 14px; padding-left: 12px; border-left: 4px solid #2563eb; line-height: 1.4; }
+    .article-box p { margin: 0 0 17px; font-size: 16px; line-height: 1.8; color: #1e293b; }
+    .post-figure { margin: 24px 0; text-align: center; }
+    .post-figure img { max-width: 100%; height: auto; border-radius: 8px; }
+    .ref-note { background: #eff6ff; border-left: 4px solid #2563eb; padding: 15px 18px; margin: 24px 0; border-radius: 6px; font-size: 15px; }
+    .related-box { margin-top: 34px; padding-top: 22px; border-top: 1px solid #e2e8f0; }
+    .related-box h3 { font-size: 18px; margin: 0 0 14px; color: #0f172a; }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+    .rel-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; }
+    .rel-item a { font-size: 14px; font-weight: 600; color: #0f172a; display: block; margin-bottom: 4px; }
+    .rel-item span { font-size: 12px; color: #64748b; }
+
+    .site-footer { background: #0f172a; color: #94a3b8; margin-top: 44px; padding: 30px 20px; font-size: 13px; text-align: center; }
+    .site-footer a { color: #cbd5e1; }
+
+    @media (max-width: 900px) {
+      .grid-cards { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .grid-cards { grid-template-columns: 1fr; }
+      .slider-wrap { height: 250px; }
+      .article-box { padding: 22px 18px; }
+      .article-box h1 { font-size: 22px; }
+    }
+    </style></head><body><header class="site-header"><div class="header-inner"><a href="./index.html" class="brand"><span class="brand-badge">KR</span><span class="brand-text"><strong>실전 바카라 데이터 &amp; 전략 아카이브</strong><small>확률·배당률 분석 및 실전 베팅 전략 리포트</small></span></a><nav class="main-nav"><a href="./index.html" class="active">홈</a><a href="./category-probability.html">확률·배당 분석</a><a href="./category-strategy.html">베팅 전략</a><a href="./category-bankroll.html">자금 관리</a><a href="./category-guide.html">실전 가이드</a><a href="https://xrdpmj.com/" target="_blank" rel="noopener" class="nav-cta">종합 허브 ↗</a></nav></div></header><div class="wrap"><div class="section-head"><h2 class="section-title">전체 분석 리포트 목록 (7페이지)</h2><span style="font-size:13px;color:#64748b;">페이지당 9편 표시</span></div><div class="grid-cards"><article class="post-card"><a href="./post-6948e2af.html" class="thumb-link"><img src="./images/84.webp" alt="과장된 승률 광고를 걸러내는 현실적 검증 방법 - 확률·배당 분석" loading="lazy" decoding="async"></a><div class="card-body"><div class="card-meta"><span class="cat-tag">확률·배당 분석</span><span>2026-12-12</span></div><h3><a href="./post-6948e2af.html">과장된 승률 광고를 걸러내는 현실적 검증 방법</a></h3><p>온라인 카지노와 스포츠 베팅 정보가 범람하는 환경에서 가장 먼저 의심해야 할 문구는 단연 “승률 98%”나 “하루 300만 원 보장” 같은 확정적 수익 표현입니다. 합법적으로 운영되는 강원랜드조차 게임마다 하우스 엣지가 존재...</p><div class="card-foot"><span>읽기 약 4분</span><a href="./post-6948e2af.html" class="read-more">자세히 보기 →</a></div></div></article><article class="post-card"><a href="./post-da8d05ed.html" class="thumb-link"><img src="./images/179.webp" alt="하루 자금 한도 초과 시 즉시 세션을 종료하는 기준 - 자금 관리" loading="lazy" decoding="async"></a><div class="card-body"><div class="card-meta"><span class="cat-tag">자금 관리</span><span>2026-12-12</span></div><h3><a href="./post-da8d05ed.html">하루 자금 한도 초과 시 즉시 세션을 종료하는 기준</a></h3><p>하루 자금 한도 초과는 단순히 잔액이 모자라는 상황이 아니라, 세션 운영의 지속 가능성 자체가 무너지는 신호입니다. 많은 이용자가 손실을 만회하려는 심리로 한도를 넘긴 뒤에도 베팅을 이어가지만, 그 시점부터는 판단력이 흐려지...</p><div class="card-foot"><span>읽기 약 5분</span><a href="./post-da8d05ed.html" class="read-more">자세히 보기 →</a></div></div></article><article class="post-card"><a href="./post-9b24ea52.html" class="thumb-link"><img src="./images/200.webp" alt="커미션 유무에 따른 장기 수익률 차이 분석 - 확률·배당 분석" loading="lazy" decoding="async"></a><div class="card-body"><div class="card-meta"><span class="cat-tag">확률·배당 분석</span><span>2026-12-12</span></div><h3><a href="./post-9b24ea52.html">커미션 유무에 따른 장기 수익률 차이 분석</a></h3><p>바카라 테이블에서 커미션 유무는 단순한 운영 방식의 차이가 아니라 장기 기대값 자체를 바꾸는 구조적 변수입니다. 많은 이용자가 뱅커 승리에 5% 커미션을 부과하는 일반 테이블과 커미션을 받지 않는 대체 테이블을 같은 게임으로...</p><div class="card-foot"><span>읽기 약 5분</span><a href="./post-9b24ea52.html" class="read-more">자세히 보기 →</a></div></div></article><article class="post-card"><a href="./post-794ce0cf.html" class="thumb-link"><img src="./images/90.webp" alt="바카라 타이 배당률 함정과 실제 출현 빈도 - 확률·배당 분석" loading="lazy" decoding="async"></a><div class="card-body"><div class="card-meta"><span class="cat-tag">확률·배당 분석</span><span>2026-12-12</span></div><h3><a href="./post-794ce0cf.html">바카라 타이 배당률 함정과 실제 출현 빈도</a></h3><p>바카라 타이 배당률 함정과 실제 출현 빈도바카라에서 타이 배당률은 8배 또는 9배로 표기되지만, 이 수치를 액면 그대로 받아들이면 수학적 함정에 빠지게 됩니다. 실제 8덱 기준 타이의 출현 확률은 약 9.5% 수준이며, 공제...</p><div class="card-foot"><span>읽기 약 4분</span><a href="./post-794ce0cf.html" class="read-more">자세히 보기 →</a></div></div></article><article class="post-card"><a href="./post-18787262.html" class="thumb-link"><img src="./images/38.webp" alt="바카라 정보 사이트 선택 시 신뢰도를 가르는 기준 - 확률·배당 분석" loading="lazy" decoding="async"></a><div class="card-body"><div class="card-meta"><span class="cat-tag">확률·배당 분석</span><span>2026-12-12</span></div><h3><a href="./post-18787262.html">바카라 정보 사이트 선택 시 신뢰도를 가르는 기준</a></h3><p>바카라 정보 사이트를 고를 때 가장 먼저 확인해야 할 것은 화려한 디자인이나 제휴 배너가 아니라, 해당 사이트가 어떤 근거로 정보를 생산하고 검증하는지에 대한 구조입니다. 국내에서는 강원랜드 등 소수의 합법 카지노를 제외하면...</p><div class="card-foot"><span>읽기 약 4분</span><a href="./post-18787262.html" class="read-more">자세히 보기 →</a></div></div></article><article class="post-card"><a href="./post-e82aaedb.html" class="thumb-link"><img src="./images/264.webp" alt="로드맵 기록지 해석 - 확률·배당 분석" loading="lazy" decoding="async"></a><div class="card-body"><div class="card-meta"><span class="cat-tag">확률·배당 분석</span><span>2026-12-12</span></div><h3><a href="./post-e82aaedb.html">로드맵 기록지 해석</a></h3><p>시 흔히 하는 착각 정리로드맵 기록지 해석에서 가장 흔한 착각은 기록지가 결과를 예측하는 도구라고 믿는 점입니다. 실제로 기록지는 이미 발생한 결과를 나열한 데이터에 가까우며, 다음 결과의 확률을 높여 주지 않습니다. 바카라...</p><div class="card-foot"><span>읽기 약 5분</span><a href="./post-e82aaedb.html" class="read-more">자세히 보기 →</a></div></div></article><article class="post-card"><a href="./post-80ab9396.html" class="thumb-link"><img src="./images/30.webp" alt="라운드 기록 누락 및 정산 오류 확인 절차 - 확률·배당 분석" loading="lazy" decoding="async"></a><div class="card-body"><div class="card-meta"><span class="cat-tag">확률·배당 분석</span><span>2026-12-12</span></div><h3><a href="./post-80ab9396.html">라운드 기록 누락 및 정산 오류 확인 절차</a></h3><p>바카라 테이블에서 라운드 기록이 누락되거나 정산 금액이 예상과 다르게 반영되는 상황은 실제 게임 환경에서 충분히 발생할 수 있는 문제입니다. 핵심 판단 기준은 단순한 승패 결과가 아니라 해당 라운드의 베팅 시점, 카드 배분...</p><div class="card-foot"><span>읽기 약 4분</span><a href="./post-80ab9396.html" class="read-more">자세히 보기 →</a></div></div></article><article class="post-card"><a href="./02-baccarat-betting-strategy.html" class="thumb-link"><img src="./images/212.webp" alt="실전 바카라 자금 관리 및 시스템 베팅 전략 비교 - 자금 관리" loading="lazy" decoding="async"></a><div class="card-body"><div class="card-meta"><span class="cat-tag">자금 관리</span><span>2026-12-12</span></div><h3><a href="./02-baccarat-betting-strategy.html">실전 바카라 자금 관리 및 시스템 베팅 전략 비교</a></h3><p>승률만큼이나 중요한 요소가 바로 자금 관리(Bankroll Management)입니다. 아무리 좋은 흐름을 만나더라도 한 번의 무리한 베팅으로 시드를 잃는다면 장기 생존이 불가능합니다. 마틴게일 전략은 패배 시 베팅 금액을...</p><div class="card-foot"><span>읽기 약 2분</span><a href="./02-baccarat-betting-strategy.html" class="read-more">자세히 보기 →</a></div></div></article><article class="post-card"><a href="./01-baccarat-probability-guide.html" class="thumb-link"><img src="./images/273.webp" alt="온라인 바카라 확률과 하우스 엣지 완벽 분석 가이드 - 확률·배당 분석" loading="lazy" decoding="async"></a><div class="card-body"><div class="card-meta"><span class="cat-tag">확률·배당 분석</span><span>2026-12-12</span></div><h3><a href="./01-baccarat-probability-guide.html">온라인 바카라 확률과 하우스 엣지 완벽 분석 가이드</a></h3><p>많은 플레이어가 직감이나 감정에 의존해 베팅을 진행하지만, 장기적인 관점에서 가장 중요한 것은 정확한 확률과 하우스 엣지(House Edge)를 이해하는 것입니다. 표준 8덱 기준으로 뱅커 베팅의 승률은 약 45.86%, 플...</p><div class="card-foot"><span>읽기 약 2분</span><a href="./01-baccarat-probability-guide.html" class="read-more">자세히 보기 →</a></div></div></article></div><nav class="pagination" aria-label="페이지 탐색"><a class="page-btn" href="./index-page-6.html">« 이전</a><a class="page-btn" href="./index.html">1</a><a class="page-btn" href="./index-page-2.html">2</a><a class="page-btn" href="./index-page-3.html">3</a><a class="page-btn" href="./index-page-4.html">4</a><a class="page-btn" href="./index-page-5.html">5</a><a class="page-btn" href="./index-page-6.html">6</a><a class="page-btn active" href="./index-page-7.html">7</a><span class="page-btn disabled">다음 »</span><span style="font-size:13px;color:#64748b;margin-left:8px;">(7 / 7 페이지)</span></nav></div><footer class="site-footer"><div>© 2026 실전 바카라 데이터 &amp; 전략 아카이브 · <a href="./index.html">홈</a> · <a href="./sitemap.xml">Sitemap</a> · <a href="https://xrdpmj.com/" target="_blank" rel="noopener">xrdpmj.com</a></div><div style="margin-top:6px;">객관적 확률과 데이터에 기반한 정보 제공을 목적으로 합니다.</div></footer><script>(function(){var s=document.querySelectorAll(".slide"),d=document.querySelectorAll(".dot-btn");if(s.length){var c=0;window.goSlide=function(n){c=(n+s.length)%s.length;s.forEach(function(x,i){x.classList.toggle("active",i===c);});d.forEach(function(x,i){x.classList.toggle("active",i===c);});};setInterval(function(){window.goSlide(c+1);},5000);}window.toggleFaq=function(btn){var item=btn.parentElement;var isOpen=item.classList.toggle("open");var lbl=btn.querySelector(".toggle-label");if(lbl)lbl.textContent=isOpen?"접기":"내용 보기";};})();</script></body></html>
